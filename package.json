@@ -1,0 +1,52 @@
+{
+  "name": "piclayoutprint",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "description": "本地零上传的图片排版与打印工作台：A4 网格、几寸照片与自定义列宽拼版，支持高清图片、矢量 PDF 导出与浏览器直打",
+  "keywords": [
+    "image-layout",
+    "print",
+    "a4",
+    "photo-print",
+    "pdf",
+    "react",
+    "vite"
+  ],
+  "author": "blackteaYES",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blackteaYES/PicLayoutPrint.git"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "dependencies": {
+    "exifr": "^7.1.3",
+    "framer-motion": "^14.14.0",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.87.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^29.1.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^4.1.12"
+  }
+}
