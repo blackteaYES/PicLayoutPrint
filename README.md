@@ -99,19 +99,25 @@ git remote add origin https://github.com/<你的用户名>/PicLayoutPrint.git
 git push -u origin main
 ```
 
-### 第二步：关联 Cloudflare Pages 自动部署
+### 第二步：关联 Cloudflare 自动部署（Workers 静态资源）
+
+Cloudflare 已将原 Pages 流程合并进 Workers，本项目通过根目录的 [`wrangler.jsonc`](wrangler.jsonc) 把 `dist/` 作为纯静态资源发布，不包含任何服务端逻辑，仍为零后端部署。
 
 1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)。
-2. 在左侧菜单选择 **Workers & Pages** → 点击右上角 **Create**（创建）→ 切换到 **Pages** 选项卡 → 选择 **Import an existing Git repository**（连接 Git 提供商）。
+2. 左侧菜单进入 **Workers & Pages** → 右上角 **Create**（创建应用）→ 选择 **GitHub** 导入仓库。
 3. 授权并选中你的 GitHub 仓库 `PicLayoutPrint`。
-4. 填写构建配置（Build configuration）：
-   * **Production branch**：`main`
-   * **Framework preset（框架预设）**：选 `Vite`（或 `None`）
-   * **Build command（构建命令）**：`npm run build`
-   * **Build output directory（构建输出目录）**：`dist`
-   * *(无需添加任何环境变量)*
-5. 点击 **Save and Deploy**，约 30~60 秒后即可获得 Cloudflare 分配的免费 HTTPS 访问域名（如 `piclayoutprint.pages.dev`），也可在 **Custom domains** 中绑定你自己的域名。
-6. **后续维护**：以后只要修改代码执行 `git add . && git commit -m "..." && git push`，Cloudflare Pages 会自动拉取最新代码并重新部署上线。
+4. 填写配置：
+
+   | 字段 | 填写内容 |
+   | :-- | :-- |
+   | 项目名称 | `piclayoutprint`（必须与 `wrangler.jsonc` 中的 `name` 一致，否则构建会失败） |
+   | 构建命令 | `npm run build` |
+   | 部署命令 | `npx wrangler deploy` |
+   | 预览命令 | `npx wrangler preview`（保持默认；如不发布预览分支可关闭「启用预览构建」） |
+   | 使用 Cloudflare Access 保护 | 关闭 |
+
+5. 点击 **部署**，约 1 分钟后即可获得免费 HTTPS 域名（`piclayoutprint.<你的子域>.workers.dev`），也可在 **Settings → Domains & Routes** 绑定自定义域名。
+6. **后续维护**：以后只要修改代码执行 `git add . && git commit -m "..." && git push`，Cloudflare 会自动拉取最新代码并重新构建部署。
 
 ---
 
