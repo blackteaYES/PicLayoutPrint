@@ -8,10 +8,12 @@
 
 支持读取指定图片或本地文件夹，在 A4 等标准/自定义纸张上按**网格拼版**、**几寸照片（1寸~8寸/证件照）**或**自定义列宽**自动测算布局，支持全屏纯净预览、高清图片导出、矢量 PDF 生成与直接打印。
 
+**🚀 在线体验：[piclayoutprint.blacktea132413.workers.dev](https://piclayoutprint.blacktea132413.workers.dev/)**（无需安装，打开即用；图片仅在浏览器本地处理）
+
 ![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-06B6D4?style=flat-square&logo=tailwindcss)
-![Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-F38020?style=flat-square&logo=cloudflare)
+![Cloudflare Workers](https://img.shields.io/badge/Deploy-Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare)
 
 </div>
 
@@ -77,7 +79,7 @@ npm run build
 
 ---
 
-## 提交到 GitHub 并通过 Cloudflare Pages 自动部署
+## 提交到 GitHub 并通过 Cloudflare Workers 自动部署
 
 仓库已内置 [`.gitignore`](.gitignore)（自动忽略 `node_modules/` 与 `dist/`）及 [`public/_headers`](public/_headers)（边缘静态资源缓存策略）。按以下两步即可实现**每次 `git push` 自动构建上线**：
 
@@ -116,7 +118,7 @@ Cloudflare 已将原 Pages 流程合并进 Workers，本项目通过根目录的
    | 预览命令 | `npx wrangler preview`（保持默认；如不发布预览分支可关闭「启用预览构建」） |
    | 使用 Cloudflare Access 保护 | 关闭 |
 
-5. 点击 **部署**，约 1 分钟后即可获得免费 HTTPS 域名（`piclayoutprint.<你的子域>.workers.dev`），也可在 **Settings → Domains & Routes** 绑定自定义域名。
+5. 点击 **部署**，约 1 分钟后即可获得免费 HTTPS 域名。本项目当前线上地址：<https://piclayoutprint.blacktea132413.workers.dev/>，也可在 **Settings → Domains & Routes** 绑定自定义域名。
 6. **后续维护**：以后只要修改代码执行 `git add . && git commit -m "..." && git push`，Cloudflare 会自动拉取最新代码并重新构建部署。
 
 ---
