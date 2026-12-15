@@ -25,6 +25,7 @@
     "type": "git",
     "url": "git+https://github.com/blackteaYES/PicLayoutPrint.git"
   },
+  "homepage": "https://piclayoutprint.routerai.ggff.net/",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
